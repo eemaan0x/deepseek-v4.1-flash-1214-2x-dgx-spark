@@ -1,7 +1,7 @@
 # Quality eval
 
 Measured with sfxnz's `tests/quality_eval.py --full` against the running server (2× DGX Spark,
-`MAX_NUM_SEQS=2`, context 1,048,576), 2026-12-15. GSM8K, MMLU and needle results will be added when
+`MAX_NUM_SEQS=2`, context 1,048,576), 2026-12-15. GSM8K and MMLU subset results will be added when
 the run finishes.
 
 | Component | Result |
@@ -11,3 +11,7 @@ the run finishes.
 | Tool calls: valid JSON | **22 / 22** |
 | Tool calls: exact arguments | **22 / 22** |
 | Tool calls: correctly makes no call | **8 / 8** |
+| Needle in a haystack, 8k / 32k / 128k tokens × 3 depths | **9 / 9** found |
+| Greedy self-consistency, 12 prompts × 128 tokens, two runs | 5 / 12 byte-identical |
+| Two concurrent requests | both correct |
+| Vision (64×64 red PNG) | answers "Red" |
