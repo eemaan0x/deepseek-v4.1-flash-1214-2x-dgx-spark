@@ -4,6 +4,25 @@ Serve [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-a
 
 This repo is a thin set of scripts and notes. **All the hard work is sfxnz's recipe**: the compression tool, the patched vLLM images, the EXL3 MoE kernels and `run.sh`. See [Credits](#credits).
 
+## Quick start: use the ready-made pack
+
+The compressed pack is on Hugging Face: [`im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw`](https://huggingface.co/im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw) (334 GB). No compression needed:
+
+```bash
+# on both Sparks
+git clone https://github.com/sfxnz/DeepSeek-V4.1-Flash-EXL3-vLLM-2x-DGX-Spark ~/sfxnz-dsv41
+cd ~/sfxnz-dsv41 && docker build -f docker/Dockerfile -t dsv41-flash-exl3-sm121:canonical-e14 docker
+
+# on the head: downloads the pack on both nodes, then serves
+MODEL=im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw SNAPSHOT_SHA=main \
+HEAD_IP=<head-link-ip> WORKER_HOST=<user>@<worker-link-ip> ./run.sh
+python3 smoke_chat.py
+```
+
+API: `http://127.0.0.1:8000/v1`, model name `deepseek-ai/DeepSeek-V4.1-Flash`.
+
+To build the pack yourself instead, follow [Steps](#steps).
+
 ## Why
 
 On the day 1214 came out, no build of it fit two Sparks:
@@ -67,6 +86,10 @@ Terminal-Bench (terminus-2 agent, one task at a time): see [results/terminal-ben
 - **turboderp**: ExLlamaV3 and the EXL3 format and trellis encoder. https://github.com/turboderp-org/exllamav3
 - **vLLM project**: the inference engine. https://github.com/vllm-project/vllm
 - **Terminal-Bench / Harbor**: benchmark and harness.
+
+## Hugging Face model card
+
+`hf/MODEL_CARD.md` is the card for the Hugging Face repo, uploaded there as `README.md`.
 
 ## License
 
