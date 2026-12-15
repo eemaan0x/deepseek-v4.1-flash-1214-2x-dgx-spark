@@ -15,3 +15,5 @@ the run finishes.
 | Greedy self-consistency, 12 prompts × 128 tokens, two runs | 5 / 12 byte-identical |
 | Two concurrent requests | both correct |
 | Vision (64×64 red PNG) | answers "Red" |
+| GSM8K, 100-question fixed subset, thinking off | **97 / 100** |
+| GSM8K, 40-question fixed subset, thinking on | **39 / 40** |
