@@ -30,7 +30,7 @@ Needs two DGX Sparks and sfxnz's recipe and image. On the head:
 MODEL=<this-repo-id> SNAPSHOT_SHA=main HEAD_IP=<head-link-ip> WORKER_HOST=<user>@<worker-link-ip> ./run.sh
 ```
 
-Scripts, notes and benchmark results: https://github.com/imane0x/deepseek-v4.1-flash-1214-2x-dgx-spark
+Scripts and notes: https://github.com/imane0x/deepseek-v4.1-flash-1214-2x-dgx-spark
 
 ## Credits
 

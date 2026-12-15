@@ -77,8 +77,6 @@ Compression splits the 40 expert shards: head does 3–22, worker 23–42. Each 
 
 Smoke tests (`smoke_chat.py`, `smoke_vision.py`) pass. Decode ~49 tok/s at concurrency 1 (`bench_decode.py --phase prose`).
 
-Terminal-Bench (terminus-2 agent, one task at a time): see [results/terminal-bench.md](results/terminal-bench.md).
-
 ## Credits
 
 - **DeepSeek**: DeepSeek V4.1 Flash 1214 model weights. https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
