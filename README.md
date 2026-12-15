@@ -84,6 +84,8 @@ Compression splits the 40 expert shards: head does 3–22, worker 23–42. Each 
 
 Smoke tests (`smoke_chat.py`, `smoke_vision.py`) pass. Decode ~49 tok/s at concurrency 1 (`bench_decode.py --phase prose`).
 
+Quality (sfxnz's `tests/quality_eval.py`): NLL 0.168, tool calls 22/22 exact. Details: [results/quality.md](results/quality.md).
+
 ## Credits
 
 - **DeepSeek**: DeepSeek V4.1 Flash 1214 model weights. https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214

@@ -1,0 +1,13 @@
+# Quality eval
+
+Measured with sfxnz's `tests/quality_eval.py --full` against the running server (2× DGX Spark,
+`MAX_NUM_SEQS=2`, context 1,048,576), 2026-12-15. GSM8K, MMLU and needle results will be added when
+the run finishes.
+
+| Component | Result |
+| --- | --- |
+| Teacher-forced NLL, 40 fixed public-domain passages (19,828 tokens) | **0.1684** nats/token (perplexity 1.18); repeat run 0.1689 |
+| Decode vs prefill, 8 prompts (957 tokens) | median abs Δlogprob 0.0028, mean 0.0594, p99 0.634 |
+| Tool calls: valid JSON | **22 / 22** |
+| Tool calls: exact arguments | **22 / 22** |
+| Tool calls: correctly makes no call | **8 / 8** |
