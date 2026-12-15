@@ -9,17 +9,24 @@ This repo is a thin set of scripts and notes. **All the hard work is sfxnz's rec
 The compressed pack is on Hugging Face: [`im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw`](https://huggingface.co/im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw) (334 GB). No compression needed:
 
 ```bash
-# on both Sparks
+# 1. on both Sparks: sfxnz's recipe and serve image (~30 min)
 git clone https://github.com/sfxnz/DeepSeek-V4.1-Flash-EXL3-vLLM-2x-DGX-Spark ~/sfxnz-dsv41
 cd ~/sfxnz-dsv41 && docker build -f docker/Dockerfile -t dsv41-flash-exl3-sm121:canonical-e14 docker
 
-# on the head: downloads the pack on both nodes, then serves
-MODEL=im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw SNAPSHOT_SHA=main \
-HEAD_IP=<head-link-ip> WORKER_HOST=<user>@<worker-link-ip> ./run.sh
-python3 smoke_chat.py
+# 2. on the head: downloads the pack on both nodes (334 GB), then serves
+cd ~/sfxnz-dsv41
+export MODEL=im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw
+export SNAPSHOT_SHA=main
+export HEAD_IP=192.168.100.1          # head's IP on the Spark-to-Spark link
+export WORKER_HOST=you@192.168.100.2  # ssh target of the second Spark
+./run.sh
+
+# 3. test
+python3 smoke_chat.py     # expects 323
+python3 smoke_vision.py   # expects "red"
 ```
 
-API: `http://127.0.0.1:8000/v1`, model name `deepseek-ai/DeepSeek-V4.1-Flash`.
+Needs passwordless ssh from the head to the worker. If your link uses other names, also set `IFACE` (default `enp1s0f1np1`) and `HCA` (default `rocep1s0f1`). API: `http://127.0.0.1:8000/v1`, model name `deepseek-ai/DeepSeek-V4.1-Flash`. Stop with `./stop.sh`.
 
 To build the pack yourself instead, follow [Steps](#steps).
 

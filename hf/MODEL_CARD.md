@@ -24,11 +24,39 @@ No closed-form scale refit and no MXFP8 lm_head, unlike sfxnz's current serve pi
 
 ## Use
 
-Needs two DGX Sparks and sfxnz's recipe and image. On the head:
+Needs two DGX Sparks linked directly (RoCE), ~340 GB free disk on each, and passwordless ssh from the head to the worker.
+
+**1. On both Sparks:** get sfxnz's recipe and build its serve image (~30 min):
 
 ```bash
-MODEL=<this-repo-id> SNAPSHOT_SHA=main HEAD_IP=<head-link-ip> WORKER_HOST=<user>@<worker-link-ip> ./run.sh
+git clone https://github.com/sfxnz/DeepSeek-V4.1-Flash-EXL3-vLLM-2x-DGX-Spark ~/sfxnz-dsv41
+cd ~/sfxnz-dsv41
+docker build -f docker/Dockerfile -t dsv41-flash-exl3-sm121:canonical-e14 docker
 ```
+
+**2. On the head:** start it. `run.sh` downloads this pack on both nodes (334 GB), then serves:
+
+```bash
+cd ~/sfxnz-dsv41
+export MODEL=im21/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw
+export SNAPSHOT_SHA=main
+export HEAD_IP=192.168.100.1          # head's IP on the Spark-to-Spark link
+export WORKER_HOST=you@192.168.100.2  # ssh target of the second Spark
+./run.sh
+```
+
+If your link uses other names, also set `IFACE` (default `enp1s0f1np1`) and `HCA` (default `rocep1s0f1`).
+
+**3. Test it:**
+
+```bash
+python3 smoke_chat.py     # expects 323
+python3 smoke_vision.py   # expects "red"
+curl http://127.0.0.1:8000/v1/chat/completions -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-ai/DeepSeek-V4.1-Flash","messages":[{"role":"user","content":"Hello"}]}'
+```
+
+The API is OpenAI-compatible at `http://127.0.0.1:8000/v1`, model name `deepseek-ai/DeepSeek-V4.1-Flash`, at most 2 requests at once by default. Stop with `./stop.sh`.
 
 Scripts and notes: https://github.com/imane0x/deepseek-v4.1-flash-1214-2x-dgx-spark
 
