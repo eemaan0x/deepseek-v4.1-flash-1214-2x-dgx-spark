@@ -84,7 +84,7 @@ Compression splits the 40 expert shards: head does 3–22, worker 23–42. Each 
 
 Smoke tests (`smoke_chat.py`, `smoke_vision.py`) pass. Decode ~49 tok/s at concurrency 1 (`bench_decode.py --phase prose`).
 
-Quality (sfxnz's `tests/quality_eval.py`): NLL 0.168, tool calls 22/22 exact. Details: [results/quality.md](results/quality.md).
+Quality (sfxnz's `tests/quality_eval.py --full`, PASS): NLL 0.168, tool calls 22/22 exact, needle 9/9 up to 128k, GSM8K subset 97/100, MMLU subset 212/228. Details: [results/quality.md](results/quality.md).
 
 ## Credits
 

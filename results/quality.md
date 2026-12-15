@@ -1,8 +1,8 @@
 # Quality eval
 
 Measured with sfxnz's `tests/quality_eval.py --full` against the running server (2× DGX Spark,
-`MAX_NUM_SEQS=2`, context 1,048,576), 2026-12-15. GSM8K and MMLU subset results will be added when
-the run finishes.
+`MAX_NUM_SEQS=2`, context 1,048,576), 2026-12-15.
+Overall gate: **PASS** (27.5 min). Raw output: [quality-full.json](quality-full.json).
 
 | Component | Result |
 | --- | --- |
@@ -17,3 +17,6 @@ the run finishes.
 | Vision (64×64 red PNG) | answers "Red" |
 | GSM8K, 100-question fixed subset, thinking off | **97 / 100** |
 | GSM8K, 40-question fixed subset, thinking on | **39 / 40** |
+| MMLU, 228-question fixed subset (4 per subject × 57) | **212 / 228** (93.0%) |
+
+GSM8K and MMLU here are small fixed subsets meant to catch compression damage, not official benchmark scores.
